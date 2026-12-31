@@ -7,7 +7,7 @@ text, so nothing depends on it.
 
 It is written in Rust with
 [petitcarnets](https://crates.io/crates/petitcarnets), its only dependency,
-which has none itself. [ADR-026](../../../../docs/adr/ADR-026-terminal-programs-in-rust.md)
+which has none itself. [ADR-026](https://github.com/sebastienrousseau/dotfiles/blob/main/docs/adr/ADR-026-terminal-programs-in-rust.md)
 says why. It runs on macOS and Linux; on Windows `dot` prints plain text.
 
 | Command | Input | Output |
@@ -24,6 +24,31 @@ says why. It runs on macOS and Linux; on Windows `dot` prints plain text.
 | 2 | no such command, or no terminal to choose on: the script asks another way |
 | 130 | Ctrl-C while `run` was drawing |
 | 141 | the reader of the output is gone |
+
+## Install
+
+With [dotfiles](https://github.com/sebastienrousseau/dotfiles) it is there already: `dot` installs the version it was tested with, after checking its signature. By itself, on macOS or Linux:
+
+```sh
+version=0.2.583 system=linux-amd64 # or linux-arm64, darwin-amd64, darwin-arm64
+gh release download "v$version" --repo sebastienrousseau/dot-ui \
+  --pattern "dot-ui-$version-$system.tar.gz" --pattern 'SHA256SUMS*'
+```
+
+## Check a Release
+
+Before you unpack it. The first line checks who signed the checksums, the second your archive:
+
+```sh
+cosign verify-blob --bundle SHA256SUMS.sigstore.json \
+  --certificate-identity "https://github.com/sebastienrousseau/dot-ui/.github/workflows/release.yml@refs/tags/v$version" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS
+mkdir -p ~/.local/bin && tar -xzf "dot-ui-$version-$system.tar.gz" -C ~/.local/bin dot-ui
+mkdir -p ~/.local/share/man/man1 && tar -xzf "dot-ui-$version-$system.tar.gz" -C ~/.local/share/man/man1 dot-ui.1
+```
+
+`gh attestation verify dot-ui-*.tar.gz --repo sebastienrousseau/dot-ui` says which commit and workflow made it.
 
 ## Environment
 
@@ -74,3 +99,11 @@ printf 'altai-dark\nberlin-dark\n' | cargo run --quiet -- pick --header 'Pick a 
 | `tests/terminal.rs` | the built program on a real terminal, keys and Ctrl-C included |
 | `tests/any_input.rs` | thousands of random inputs from a fixed seed: no panic, no control character on the terminal, and tables that stay rectangles |
 | `tests/features.rs` | every test that FEATURES.md names exists |
+
+## More
+
+[Development](DEVELOPMENT.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Governance](GOVERNANCE.md)
+
+## Licence
+
+Apache-2.0 OR MIT, at your option.

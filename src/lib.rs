@@ -36,7 +36,7 @@ use std::io::{self, ErrorKind, Read, Write};
 use terminal::{Interrupted, Profile};
 
 /// The version `--version` prints: the build sets `DOT_VERSION` to the one in
-/// `defaults/.chezmoidata.toml`.
+/// `VERSION`.
 pub const VERSION: &str = match option_env!("DOT_VERSION") {
     Some(version) => version,
     None => "dev",

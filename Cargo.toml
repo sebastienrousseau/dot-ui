@@ -8,7 +8,7 @@ edition = "2024"
 rust-version = "1.85"
 license = "Apache-2.0 OR MIT"
 description = "Draws the steps, tables and lists of the `dot` command in the terminal"
-repository = "https://github.com/sebastienrousseau/dotfiles"
+repository = "https://github.com/sebastienrousseau/dot-ui"
 publish = false
 
 [lib]
