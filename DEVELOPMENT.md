@@ -13,6 +13,7 @@ You need Rust 1.85 or later (`rust-version` in `Cargo.toml`), and a newer one fo
 | Tests | `cargo test --locked` |
 | Every line runs in a test (99.5% or more) | `cargo llvm-cov --locked --failure-mode all --fail-under-lines 99.5` |
 | Each feature within its time | `cargo bench --locked` |
+| Made-up input | `cargo +nightly fuzz run fuzz_event` and `fuzz_text` |
 | Scripts | `shellcheck scripts/*.sh` |
 | The version is the same everywhere | `scripts/version.sh check` |
 | The release builds | `scripts/build.sh --version "$(scripts/version.sh)" --targets "linux/amd64"`, then `scripts/try.sh dist linux-amd64` |
